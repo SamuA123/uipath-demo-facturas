@@ -8,7 +8,7 @@
     "fileExtensionsIncluded": [],
     "filesIncluded": [],
     "filesExcluded": [],
-    "directoriesExcluded": [],
+    "directoriesExcluded": ["resultados", "tests", "herramientas"],
     "includeUvLock": true
   },
   "functions": {},

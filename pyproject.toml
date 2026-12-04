@@ -1,10 +1,14 @@
 [project]
 name = "agente-facturas"
-version = "0.1.0"
+version = "0.1.1"
 description = "Agente que valida facturas de proveedores: extrae con IA, valida contra el ERP y decide aprobar, escalar o rechazar."
 authors = [{ name = "Juan Samuel Araujo Yangali" }]
 dependencies = [
-    "uipath-langchain[bedrock]>=0.21.0, <0.22.0",
+    "uipath-langchain[bedrock]==0.21.16",
+    "uipath==2.15.16",
+    # versiones más nuevas quitaron LoggingHandler, que el SDK de UiPath todavía importa
+    "opentelemetry-sdk>=1.45,<1.46",
+    "opentelemetry-api>=1.45,<1.46",
 ]
 requires-python = ">=3.11"
 

@@ -24,8 +24,9 @@ class Entrada(BaseModel):
 
 
 class Estado(Entrada):
-    extraccion: Extraccion | None = None
-    hallazgos: list[Hallazgo] = []
+    # dicts (no modelos propios) para que el checkpointer de LangGraph los serialice sin avisos
+    extraccion: dict | None = None
+    hallazgos: list[dict] = []
     decision: str = ""
     traza: list[dict] = []
     inicio: float = 0.0
@@ -48,7 +49,7 @@ async def nodo_extraer(estado: Estado) -> dict:
     inicio = time.time()
     ext = await extraer(estado.documento)
     ext.serie_numero = normalizar_serie(ext.serie_numero)
-    return {"extraccion": ext, "inicio": inicio,
+    return {"extraccion": ext.model_dump(), "inicio": inicio,
             "traza": _paso(estado, "extraer", modelo=modo(), tipo=ext.tipo_documento,
                            segundos=round(time.time() - inicio, 1))}
 
@@ -56,16 +57,17 @@ async def nodo_extraer(estado: Estado) -> dict:
 def nodo_validar(estado: Estado) -> dict:
     db = datos.conectar()
     try:
-        hallazgos = validar(estado.extraccion, db)
+        hallazgos = validar(Extraccion.model_validate(estado.extraccion), db)
     finally:
         db.close()
-    return {"hallazgos": hallazgos,
+    return {"hallazgos": [h.model_dump() for h in hallazgos],
             "traza": _paso(estado, "validar", reglas_fallidas=[h.regla for h in hallazgos])}
 
 
 def nodo_decidir(estado: Estado) -> dict:
-    decision = decidir(estado.hallazgos)
-    ext = estado.extraccion
+    hallazgos = [Hallazgo.model_validate(h) for h in estado.hallazgos]
+    decision = decidir(hallazgos)
+    ext = Extraccion.model_validate(estado.extraccion)
     campos = ext.model_dump()
     # Trazabilidad sin exponer datos personales (RUC 10 = DNI de una persona natural)
     traza = _paso(estado, "decidir", decision=decision, archivo=estado.nombre_archivo,
@@ -73,7 +75,7 @@ def nodo_decidir(estado: Estado) -> dict:
                   segundos_totales=round(time.time() - estado.inicio, 1))
     print(json.dumps(traza[-1], ensure_ascii=False))  # queda en los logs del job en Orchestrator
     return Salida(decision=decision, tipo_documento=ext.tipo_documento,
-                  motivos=[f"[{h.nivel}] {h.detalle}" for h in estado.hallazgos] or ["Cumple todas las reglas."],
+                  motivos=[f"[{h.nivel}] {h.detalle}" for h in hallazgos] or ["Cumple todas las reglas."],
                   campos=campos, traza=traza).model_dump()
 
 
