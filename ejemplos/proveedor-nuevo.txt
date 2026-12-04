@@ -1,0 +1,15 @@
+SERVICIOS GENERALES NORTE S.A.C.
+RUC: 20555666773
+FACTURA ELECTRÓNICA
+F001-00000010
+
+Fecha de emisión: 23/11/2026
+ADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237
+Dirección: Av. Argentina 4793, Callao
+
+Cant.  Descripción                          Importe
+1      Servicio / bienes según orden          800.00
+
+OP. GRAVADA      S/ 800.00
+IGV 18%          S/ 144.00
+IMPORTE TOTAL    S/ 944.00

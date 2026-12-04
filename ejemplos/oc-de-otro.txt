@@ -1,0 +1,16 @@
+TRANSPORTES RÍMAC E.I.R.L.
+RUC: 20498765433
+FACTURA ELECTRÓNICA
+F002-00000124
+
+Fecha de emisión: 25/11/2026
+ADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237
+Dirección: Av. Argentina 4793, Callao
+Orden de compra: OC-4500012345
+
+Cant.  Descripción                          Importe
+1      Servicio / bienes según orden          10,000.00
+
+OP. GRAVADA      S/ 10,000.00
+IGV 18%          S/ 1,800.00
+IMPORTE TOTAL    S/ 11,800.00

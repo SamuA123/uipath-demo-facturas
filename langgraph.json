@@ -1,0 +1,5 @@
+{
+  "graphs": {
+    "agente-facturas": "./main.py:graph"
+  }
+}

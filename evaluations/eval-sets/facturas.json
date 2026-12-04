@@ -1,0 +1,311 @@
+{
+  "version": "1.0",
+  "id": "facturas",
+  "name": "Facturas de proveedores",
+  "evaluatorRefs": [
+    "decision-correcta",
+    "tipo-correcto"
+  ],
+  "evaluations": [
+    {
+      "id": "ok-insumos",
+      "name": "Factura correcta con OC",
+      "inputs": {
+        "documento": "INSUMOS ANDINOS S.A.C.\nRUC: 20512345671\nFACTURA ELECTRÓNICA\nF001-00000871\n\nFecha de emisión: 15/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012345\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          10,000.00\n\nOP. GRAVADA      S/ 10,000.00\nIGV 18%          S/ 1,800.00\nIMPORTE TOTAL    S/ 11,800.00",
+        "nombre_archivo": "ok-insumos.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "aprobar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "ok-dolares",
+      "name": "Factura correcta en dólares",
+      "inputs": {
+        "documento": "TRANSPORTES RÍMAC E.I.R.L.\nRUC: 20498765433\nFACTURA ELECTRÓNICA\nF002-00000123\n\nFecha de emisión: 20/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012347\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          2,000.00\n\nOP. GRAVADA      US$ 2,000.00\nIGV 18%          US$ 360.00\nIMPORTE TOTAL    US$ 2,360.00",
+        "nombre_archivo": "ok-dolares.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "aprobar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "ok-ocr-persona-natural",
+      "name": "Persona natural, texto de OCR desordenado",
+      "inputs": {
+        "documento": "PEREZ QUISPE ROSA MARIA\nR.U.C. 10456789019  FACTURA ELECTRONICA\nE001 - 58\nFecha Emision 2026-11-22 Señor(es): Alimentos del Sur S.A.A. RUC 20100055237\nO/C N° OC-4500012348\nServicio de catering evento    1,000.00\nOp. Gravada S/ 1,000.00  I.G.V. S/ 180.00  Importe Total S/ 1,180.00\nSon: MIL CIENTO OCHENTA CON 00/100 SOLES",
+        "nombre_archivo": "ok-ocr-persona-natural.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "aprobar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "duplicada",
+      "name": "Factura ya registrada (mismo número escrito distinto)",
+      "inputs": {
+        "documento": "EMPAQUES DEL PACÍFICO S.A.\nRUC: 20601234565\nFACTURA ELECTRÓNICA\nF001-4521\n\nFecha de emisión: 18/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012346\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          4,500.00\n\nOP. GRAVADA      S/ 4,500.00\nIGV 18%          S/ 810.00\nIMPORTE TOTAL    S/ 5,310.00",
+        "nombre_archivo": "duplicada.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "ruc-invalido",
+      "name": "RUC con dígito verificador incorrecto",
+      "inputs": {
+        "documento": "INSUMOS ANDINOS S.A.C.\nRUC: 20512345678\nFACTURA ELECTRÓNICA\nF001-00000872\n\nFecha de emisión: 16/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012345\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          10,000.00\n\nOP. GRAVADA      S/ 10,000.00\nIGV 18%          S/ 1,800.00\nIMPORTE TOTAL    S/ 11,800.00",
+        "nombre_archivo": "ruc-invalido.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "montos-no-cuadran",
+      "name": "El total no es subtotal + IGV",
+      "inputs": {
+        "documento": "INSUMOS ANDINOS S.A.C.\nRUC: 20512345671\nFACTURA ELECTRÓNICA\nF001-00000873\n\nFecha de emisión: 17/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012345\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          10,000.00\n\nOP. GRAVADA      S/ 10,000.00\nIGV 18%          S/ 1,800.00\nIMPORTE TOTAL    S/ 12,800.00",
+        "nombre_archivo": "montos-no-cuadran.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "sin-oc",
+      "name": "Factura correcta pero sin orden de compra",
+      "inputs": {
+        "documento": "INSUMOS ANDINOS S.A.C.\nRUC: 20512345671\nFACTURA ELECTRÓNICA\nF001-00000874\n\nFecha de emisión: 19/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          500.00\n\nOP. GRAVADA      S/ 500.00\nIGV 18%          S/ 90.00\nIMPORTE TOTAL    S/ 590.00",
+        "nombre_archivo": "sin-oc.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "escalar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "monto-distinto-oc",
+      "name": "El total difiere de la orden de compra",
+      "inputs": {
+        "documento": "EMPAQUES DEL PACÍFICO S.A.\nRUC: 20601234565\nFACTURA ELECTRÓNICA\nF001-00004530\n\nFecha de emisión: 21/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012346\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          5,000.00\n\nOP. GRAVADA      S/ 5,000.00\nIGV 18%          S/ 900.00\nIMPORTE TOTAL    S/ 5,900.00",
+        "nombre_archivo": "monto-distinto-oc.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "escalar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "oc-cerrada",
+      "name": "La orden de compra ya está cerrada",
+      "inputs": {
+        "documento": "INSUMOS ANDINOS S.A.C.\nRUC: 20512345671\nFACTURA ELECTRÓNICA\nF001-00000875\n\nFecha de emisión: 22/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012349\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          3,000.00\n\nOP. GRAVADA      S/ 3,000.00\nIGV 18%          S/ 540.00\nIMPORTE TOTAL    S/ 3,540.00",
+        "nombre_archivo": "oc-cerrada.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "escalar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "proveedor-nuevo",
+      "name": "RUC válido que no está en el maestro",
+      "inputs": {
+        "documento": "SERVICIOS GENERALES NORTE S.A.C.\nRUC: 20555666773\nFACTURA ELECTRÓNICA\nF001-00000010\n\nFecha de emisión: 23/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          800.00\n\nOP. GRAVADA      S/ 800.00\nIGV 18%          S/ 144.00\nIMPORTE TOTAL    S/ 944.00",
+        "nombre_archivo": "proveedor-nuevo.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "escalar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "proveedor-bloqueado",
+      "name": "Proveedor bloqueado en el maestro",
+      "inputs": {
+        "documento": "QUÍMICA INDUSTRIAL LIMA S.A.\nRUC: 20387654322\nFACTURA ELECTRÓNICA\nF003-00000456\n\nFecha de emisión: 24/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012345\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          2,000.00\n\nOP. GRAVADA      S/ 2,000.00\nIGV 18%          S/ 360.00\nIMPORTE TOTAL    S/ 2,360.00",
+        "nombre_archivo": "proveedor-bloqueado.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "oc-de-otro",
+      "name": "La OC pertenece a otro proveedor",
+      "inputs": {
+        "documento": "TRANSPORTES RÍMAC E.I.R.L.\nRUC: 20498765433\nFACTURA ELECTRÓNICA\nF002-00000124\n\nFecha de emisión: 25/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nOrden de compra: OC-4500012345\n\nCant.  Descripción                          Importe\n1      Servicio / bienes según orden          10,000.00\n\nOP. GRAVADA      S/ 10,000.00\nIGV 18%          S/ 1,800.00\nIMPORTE TOTAL    S/ 11,800.00",
+        "nombre_archivo": "oc-de-otro.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "factura"
+          }
+        }
+      }
+    },
+    {
+      "id": "boleta",
+      "name": "Boleta de venta (no sirve para crédito fiscal)",
+      "inputs": {
+        "documento": "INSUMOS ANDINOS S.A.C.\nRUC: 20512345671\nBOLETA DE VENTA ELECTRÓNICA\nB001-00012345\nFecha de emisión: 15/11/2026\nCliente: Juan Torres  DNI 41234567\nTOTAL S/ 118.00",
+        "nombre_archivo": "boleta.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "boleta"
+          }
+        }
+      }
+    },
+    {
+      "id": "nota-credito",
+      "name": "Nota de crédito",
+      "inputs": {
+        "documento": "EMPAQUES DEL PACÍFICO S.A.\nRUC: 20601234565\nNOTA DE CRÉDITO ELECTRÓNICA\nFC01-00000077\nFecha de emisión: 26/11/2026\nADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237\nDirección: Av. Argentina 4793, Callao\nDocumento que modifica: F001-00004521\nMotivo: devolución parcial\nOP. GRAVADA S/ 500.00\nIGV S/ 90.00\nIMPORTE TOTAL S/ 590.00",
+        "nombre_archivo": "nota-credito.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "nota_credito"
+          }
+        }
+      }
+    },
+    {
+      "id": "cotizacion",
+      "name": "Cotización, no es un comprobante",
+      "inputs": {
+        "documento": "TRANSPORTES RÍMAC E.I.R.L.  RUC 20498765433\nCOTIZACIÓN N° 2026-118\nFecha: 27/11/2026\nAtención: Alimentos del Sur S.A.A.\nTraslado Lima - Arequipa, 2 unidades\nSubtotal S/ 3,000.00  IGV S/ 540.00  Total S/ 3,540.00\nValidez de la oferta: 15 días",
+        "nombre_archivo": "cotizacion.txt"
+      },
+      "evaluationCriterias": {
+        "decision-correcta": {
+          "expectedOutput": {
+            "decision": "rechazar"
+          }
+        },
+        "tipo-correcto": {
+          "expectedOutput": {
+            "tipo_documento": "otro"
+          }
+        }
+      }
+    }
+  ]
+}

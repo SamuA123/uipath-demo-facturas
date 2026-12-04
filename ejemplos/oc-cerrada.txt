@@ -1,0 +1,16 @@
+INSUMOS ANDINOS S.A.C.
+RUC: 20512345671
+FACTURA ELECTRÓNICA
+F001-00000875
+
+Fecha de emisión: 22/11/2026
+ADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237
+Dirección: Av. Argentina 4793, Callao
+Orden de compra: OC-4500012349
+
+Cant.  Descripción                          Importe
+1      Servicio / bienes según orden          3,000.00
+
+OP. GRAVADA      S/ 3,000.00
+IGV 18%          S/ 540.00
+IMPORTE TOTAL    S/ 3,540.00

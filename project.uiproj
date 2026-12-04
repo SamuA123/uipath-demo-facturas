@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Agent",
+  "Name": "agente-facturas",
+  "Description": "Agente que valida facturas de proveedores: extrae con IA, valida contra el ERP y decide aprobar, escalar o rechazar.",
+  "MainFile": null
+}

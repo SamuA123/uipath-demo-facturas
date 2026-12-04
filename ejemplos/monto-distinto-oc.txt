@@ -1,0 +1,16 @@
+EMPAQUES DEL PACÍFICO S.A.
+RUC: 20601234565
+FACTURA ELECTRÓNICA
+F001-00004530
+
+Fecha de emisión: 21/11/2026
+ADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237
+Dirección: Av. Argentina 4793, Callao
+Orden de compra: OC-4500012346
+
+Cant.  Descripción                          Importe
+1      Servicio / bienes según orden          5,000.00
+
+OP. GRAVADA      S/ 5,000.00
+IGV 18%          S/ 900.00
+IMPORTE TOTAL    S/ 5,900.00

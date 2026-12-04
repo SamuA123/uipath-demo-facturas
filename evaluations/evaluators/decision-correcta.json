@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "id": "decision-correcta",
+  "name": "Decisión correcta",
+  "description": "Compara 'decision' con el valor esperado.",
+  "evaluatorTypeId": "uipath-exact-match",
+  "evaluatorConfig": {
+    "name": "Decisión correcta",
+    "targetOutputKey": "decision",
+    "caseSensitive": false
+  }
+}

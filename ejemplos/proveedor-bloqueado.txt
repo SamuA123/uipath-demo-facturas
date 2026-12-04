@@ -1,0 +1,16 @@
+QUÍMICA INDUSTRIAL LIMA S.A.
+RUC: 20387654322
+FACTURA ELECTRÓNICA
+F003-00000456
+
+Fecha de emisión: 24/11/2026
+ADQUIRIENTE: Alimentos del Sur S.A.A.   RUC: 20100055237
+Dirección: Av. Argentina 4793, Callao
+Orden de compra: OC-4500012345
+
+Cant.  Descripción                          Importe
+1      Servicio / bienes según orden          2,000.00
+
+OP. GRAVADA      S/ 2,000.00
+IGV 18%          S/ 360.00
+IMPORTE TOTAL    S/ 2,360.00

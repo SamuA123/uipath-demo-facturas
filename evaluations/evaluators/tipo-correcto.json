@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "id": "tipo-correcto",
+  "name": "Clasificación correcta",
+  "description": "Compara 'tipo_documento' con el valor esperado.",
+  "evaluatorTypeId": "uipath-exact-match",
+  "evaluatorConfig": {
+    "name": "Clasificación correcta",
+    "targetOutputKey": "tipo_documento",
+    "caseSensitive": false
+  }
+}
