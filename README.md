@@ -67,8 +67,14 @@ uv venv .venv; uv pip install --python .venv\Scripts\python.exe "uipath-langchai
 2. `.venv\Scripts\uipath auth`: inicia sesión en el navegador y guarda `UIPATH_URL` y `UIPATH_ACCESS_TOKEN` en `.env`. Desde ahí la IA usa **Claude a través del LLM Gateway de UiPath**.
 3. `.venv\Scripts\uipath list-models`: confirma que el modelo de `DEMO_MODELO` está disponible.
 4. Vuelve a correr los evals, ahora con el modelo de UiPath, y pasa `--no-report` solo si no quieres subir los resultados.
-5. `.venv\Scripts\uipath deploy`: empaqueta y publica en Orchestrator.
-6. En Orchestrator, crea el proceso y ejecútalo con un documento de `ejemplos/`. La traza queda en los logs del job.
+5. `.venv\Scripts\uipath deploy --my-workspace`: empaqueta y publica en Orchestrator (My Workspace). El proceso se crea solo.
+6. `.venv\Scripts\uipath invoke agente-facturas --file entrada.json`: corre el agente en un robot serverless de la nube.
+   - También se puede ejecutar desde Orchestrator → Processes → agente-facturas → Start.
+   - La salida y la traza quedan en el job.
+
+**Probado el 2026-12-04:** el job en Orchestrator terminó *Successful* (versión 0.1.1). Con Claude vía el LLM Gateway, los evals dan **15/15** en decisión y en clasificación.
+
+**Ojo con las dependencias:** la nube instala Python 3.14 y las versiones más nuevas de cada paquete. Con `opentelemetry-sdk` 1.46 o superior el SDK de UiPath falla al importar `LoggingHandler`. Por eso `pyproject.toml` fija las versiones probadas y se publica `uv.lock`.
 
 ## Siguiente paso: Maestro y Document Understanding
 
