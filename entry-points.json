@@ -4,7 +4,7 @@
     "entryPoints": [
         {
             "filePath": "agente-facturas",
-            "uniqueId": "1662359f-4055-4714-810e-6157ca03ce8a",
+            "uniqueId": "6c0b05fa-9f26-4f5a-8386-a0b4e369f7a0",
             "type": "agent",
             "input": {
                 "type": "object",
@@ -122,6 +122,128 @@
                     },
                     {
                         "source": "decidir",
+                        "target": "__end__",
+                        "label": null
+                    }
+                ]
+            }
+        },
+        {
+            "filePath": "bandeja-facturas",
+            "uniqueId": "2cfa85c9-6992-4a00-86e6-5fe25873e8a8",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "origen": {
+                        "default": "gmail",
+                        "description": "gmail | carpeta",
+                        "title": "Origen",
+                        "type": "string"
+                    },
+                    "carpeta": {
+                        "default": "",
+                        "description": "Si origen = carpeta: ruta con los PDF a procesar",
+                        "title": "Carpeta",
+                        "type": "string"
+                    },
+                    "maximo": {
+                        "default": 10,
+                        "description": "M\u00e1ximo de PDF por pasada",
+                        "title": "Maximo",
+                        "type": "integer"
+                    }
+                },
+                "required": []
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "resumen": {
+                        "additionalProperties": true,
+                        "description": "Cu\u00e1ntos documentos se aprobaron, escalaron y rechazaron",
+                        "title": "Resumen",
+                        "type": "object"
+                    },
+                    "procesados": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "title": "Procesados",
+                        "type": "array"
+                    },
+                    "escalados_cerrados": {
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "title": "Escalados Cerrados",
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "resumen",
+                    "procesados",
+                    "escalados_cerrados"
+                ]
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "revisar_escalados",
+                        "name": "revisar_escalados",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "procesar_bandeja",
+                        "name": "procesar_bandeja",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "resumir",
+                        "name": "resumir",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "source": "__start__",
+                        "target": "revisar_escalados",
+                        "label": null
+                    },
+                    {
+                        "source": "procesar_bandeja",
+                        "target": "resumir",
+                        "label": null
+                    },
+                    {
+                        "source": "revisar_escalados",
+                        "target": "procesar_bandeja",
+                        "label": null
+                    },
+                    {
+                        "source": "resumir",
                         "target": "__end__",
                         "label": null
                     }

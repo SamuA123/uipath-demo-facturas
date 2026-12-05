@@ -1,5 +1,6 @@
 {
   "graphs": {
-    "agente-facturas": "./main.py:graph"
+    "agente-facturas": "./main.py:graph",
+    "bandeja-facturas": "./bandeja.py:graph"
   }
 }

@@ -43,7 +43,7 @@ El maestro de proveedores, las órdenes de compra y las facturas registradas est
 
 ## Calidad
 
-- **22 pruebas unitarias** de las reglas: `.venv\Scripts\python -m pytest -q`
+- **26 pruebas unitarias** de las reglas, el registro y la bitácora: `.venv\Scripts\python -m pytest -q`
 - **Evals de UiPath:** 15 casos con 2 evaluadores, la decisión correcta y la clasificación correcta. **Resultado: 15/15 en los dos.** Los casos incluyen texto de OCR desordenado, duplicados escritos distinto, boleta, nota de crédito y cotización. Para correrlos:
   ```
   uipath eval agente-facturas evaluations/eval-sets/facturas.json --no-report --workers 4
@@ -76,13 +76,41 @@ uv venv .venv; uv pip install --python .venv\Scripts\python.exe "uipath-langchai
 
 **Ojo con las dependencias:** la nube instala Python 3.14 y las versiones más nuevas de cada paquete. Con `opentelemetry-sdk` 1.46 o superior el SDK de UiPath falla al importar `LoggingHandler`. Por eso `pyproject.toml` fija las versiones probadas y se publica `uv.lock`.
 
+## Bandeja de facturas: correo → agente → SQL Server → Action Center
+
+El proceso `bandeja-facturas` (`bandeja.py`) lleva el agente a un flujo de punta a punta:
+
+```
+Gmail (PDF adjunto) ──► texto del PDF ──► agente ──┬─ aprobar  ──► se registra en SQL Server
+                                                   ├─ rechazar ──► queda en la bitácora con el motivo
+                                                   └─ escalar  ──► tarea en Action Center ──► analista
+                                                                     Aprobar / Rechazar + comentario
+siguiente pasada: lee las tareas completadas ──► si el analista aprobó, registra la factura
+```
+
+- **Correo:** lee por IMAP los correos de Gmail no leídos, con PDF adjunto y "factura" en el asunto. Al terminar, los marca como leídos y les pone la etiqueta *Facturas procesadas*. Las credenciales salen de un asset de Orchestrator de tipo **Credential** llamado `gmail-facturas`, con una contraseña de aplicación de Google. Nunca están en el código.
+- **PDF:** las facturas electrónicas de SUNAT traen texto y se leen con `pypdf`. Un PDF escaneado, sin texto, se escala.
+- **Base de datos:** SQL Server, base `facturas_demo` (`sql/crear_facturas_demo.sql`), con los proveedores, las órdenes de compra, las facturas registradas y una **bitácora** de cada decisión. Esa bitácora guarda también lo que decidió el analista y su comentario.
+- **Action Center:** tarea de formulario con los datos que leyó la IA, los motivos y el texto del documento. Tiene los botones *Aprobar y registrar* y *Rechazar*, y el comentario es obligatorio.
+- **Sin duplicados:** cada adjunto se procesa una sola vez (por Message-ID y nombre de archivo). Una factura aprobada queda registrada, así que si el proveedor la reenvía, el agente la rechaza por duplicada.
+
+Para probar sin correo, puedes leer los PDF de una carpeta:
+
+```powershell
+sqlcmd -S .\SQLEXPRESS -E -C -i sql\crear_facturas_demo.sql
+.venv\Scripts\python herramientas\generar_pdfs.py          # 6 facturas ficticias en ejemplos\pdf
+.venv\Scripts\uipath run bandeja-facturas '{\"origen\": \"carpeta\", \"carpeta\": \"ejemplos/pdf\"}'
+```
+
+Variables en `.env`, solo para la laptop:
+- `DEMO_BD_CONEXION`: cadena ODBC de SQL Server. Si está vacía, se usa SQLite en memoria.
+- `UIPATH_FOLDER_KEY`: carpeta de Orchestrator donde se crean las tareas.
+- `DEMO_ANALISTA`: a quién se le asigna la tarea.
+- `GMAIL_USUARIO` y `GMAIL_CLAVE_APP`: alternativa al asset de credencial.
+
+**Dónde corre:** el robot serverless de la nube no puede entrar a un SQL Server local. Por eso `bandeja-facturas` corre en un **robot unattended propio** (runtime *Local*, Robot 2026.10 o superior), instalado en la máquina que ve la base. El agente `agente-facturas` sigue corriendo en la nube con SQLite.
+
 ## Siguiente paso: Maestro y Document Understanding
 
-En Studio Web, un proceso de **Maestro** que combine:
-
-1. **Robot o Document Understanding:** recibe el PDF (por correo o desde una carpeta) y lo convierte en texto.
-2. **Este agente:** devuelve `aprobar`, `escalar` o `rechazar`.
-3. **Compuerta según la decisión:**
-   - `aprobar` → robot que registra la factura en el ERP;
-   - `rechazar` → correo al proveedor con los motivos;
-   - `escalar` → **tarea en Action Center** para un analista, con los campos y los motivos.
+- **Document Understanding:** para leer con OCR los PDF escaneados en vez de escalarlos.
+- **Maestro:** para modelar el proceso en BPMN, con su tablero de tiempos y cuellos de botella. Así se ve el recorrido de cada factura, de la bandeja al pago.
